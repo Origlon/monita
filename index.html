@@ -2,57 +2,54 @@
 <html lang="mn">
 <head>
 <meta charset="utf-8">
-<title>Монито-Монита бэлгийн мэндчилгээ</title>
+<title>Монита бэлгийн мэндчилгээ</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#fff1ec;--card:#ffffff;--text:#2b2a33;--muted:#6b6878;--accent:#d62839;--accent2:#ffd166;--field:#f6f0ee;
+:root{--bg:#fff1ec;--card:#ffffff;--text:#2b2a33;--muted:#6b6878;--accent:#d62839;--accent2:#ffd166;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a24;--card:#2a2736;--text:#f4f1ff;--muted:#b6b0c9;--accent:#ff5d6c;--accent2:#e6b84f;--field:#383448}}
-:root[data-theme="dark"]{--bg:#1c1a24;--card:#2a2736;--text:#f4f1ff;--muted:#b6b0c9;--accent:#ff5d6c;--accent2:#e6b84f;--field:#383448}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a24;--card:#2a2736;--text:#f4f1ff;--muted:#b6b0c9;--accent:#ff5d6c;--accent2:#e6b84f}}
+:root[data-theme="dark"]{--bg:#1c1a24;--card:#2a2736;--text:#f4f1ff;--muted:#b6b0c9;--accent:#ff5d6c;--accent2:#e6b84f}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px}
 .card{max-width:480px;width:100%;background:var(--card);border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.14);border-top:8px solid var(--accent)}
 .emoji{font-size:56px}
 h1{margin:10px 0 8px;font-size:26px}
 p{color:var(--muted);line-height:1.6;margin:8px 0}
-.names{display:flex;gap:8px;margin:16px 0 4px}
-input{flex:1;min-width:0;padding:10px 12px;border:0;border-radius:12px;background:var(--field);color:var(--text);font-size:15px}
 button{margin-top:16px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:16px;cursor:pointer}
 button:active{transform:scale(.97)}
 #msg{margin-top:16px;min-height:52px;padding:12px;border-radius:14px;background:var(--accent2);color:#2b2a33;font-weight:600}
+#clip iframe,#clip video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:16px;background:#000}
 </style>
 </head>
 <body>
 <main class="card">
 <div class="emoji" id="gift">🎁</div>
-<h1 id="title">Сайн байна уу, Монита!</h1>
-<p id="intro">Би чиний нууц Монито! Чамд зориулсан жижигхэн бэлэг бэлдлээ.</p>
-<div class="names">
-<input id="to" placeholder="Монитагийн нэр" aria-label="Монитагийн нэр">
-<input id="from" placeholder="Таны нэр" aria-label="Таны нэр">
-</div>
+<h1>Сайн байна уу, Монита!</h1>
+<p>Би чиний нууц Монито! Чамд зориулсан жижигхэн бэлэг бэлдлээ.</p>
 <button id="btn">Бэлгээ нээх 🎄</button>
 <div id="msg" aria-live="polite">Бэлгийг нээгээд үзээрэй 👆</div>
+<div id="clip"></div>
 </main>
 <script>
+const VIDEO_ID="ЭНД_YOUTUBE_ID";
 const msgs=[
 "Чамд баяр хөөртэй, дулаахан өдрүүд хүсье! ✨",
 "Энэ бэлэг чамайг инээмсэглүүлэх болтугай. 😊",
-"Шинэ жил чамд аз жаргал, эрүүл энх авчрах болтугай! 🎆",
-"Чи бол биднийг үргэлж баярлуулдаг хүн шүү. 💛",
-"Нууц Монито чинь чамайг санаж явна! 🤫🎅"];
+"Шинэ жил чамд аз жаргал, эрүүл энх авчрах болтугай! 🎆"
+];
 const $=id=>document.getElementById(id);
-let last=-1;
-function names(){
-const to=$("to").value.trim(),from=$("from").value.trim();
-$("title").textContent="Сайн байна уу, "+(to||"Монита")+"!";
-$("intro").textContent=from?"Би чиний нууц Монито, "+from+"! Чамд зориулсан жижигхэн бэлэг бэлдлээ.":"Би чиний нууц Монито! Чамд зориулсан жижигхэн бэлэг бэлдлээ.";
-}
-$("to").addEventListener("input",names);
-$("from").addEventListener("input",names);
+let step=0;
 $("btn").addEventListener("click",function(){
-let i;do{i=Math.floor(Math.random()*msgs.length)}while(i===last);
-last=i;$("msg").textContent=msgs[i];$("gift").textContent="🎉";
+if(step<msgs.length){
+$("msg").textContent=msgs[step];
+$("gift").textContent="🎉";
+step++;
+$("btn").textContent=step<msgs.length?"Дараагийнх ➜":"Киног үзэх 🎬";
+}else{
+$("btn").style.display="none";
+$("msg").textContent="Сүүлийн бэлэг чинь энэ! 🎬";
+$("clip").innerHTML='<iframe src="https://www.youtube.com/embed/'+VIDEO_ID+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+}
 });
 </script>
 </body>
