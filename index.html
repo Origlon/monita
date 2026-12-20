@@ -25,13 +25,13 @@ button:active{transform:scale(.97)}
 <main class="card">
 <div class="emoji" id="gift">🎁</div>
 <h1>Сайн байна уу, Монита!</h1>
-<p>Би чиний нууц Монитa! Чамд зориулсан жижигхэн бэлэг бэлдлээ.</p>
+<p>Би чиний нууц Монито! Чамд зориулсан жижигхэн бэлэг бэлдлээ.</p>
 <button id="btn">Бэлгээ нээх 🎄</button>
 <div id="msg" aria-live="polite">Бэлгийг нээгээд үзээрэй 👆</div>
 <div id="clip"></div>
 </main>
 <script>
-const VIDEO_ID="ЭНД_YOUTUBE_ID";
+const VIDEO_ID="xhwt1yCjAWk";
 const msgs=[
 "Чамд баяр хөөртэй, дулаахан өдрүүд хүсье! ✨",
 "Энэ бэлэг чамайг инээмсэглүүлэх болтугай. 😊",
@@ -44,11 +44,11 @@ if(step<msgs.length){
 $("msg").textContent=msgs[step];
 $("gift").textContent="🎉";
 step++;
-$("btn").textContent=step<msgs.length?"Дараагийнх ➜":"Задлах 🎬";
+$("btn").textContent=step<msgs.length?"Дараагийнх ➜":"Бичлэг үзэх 🎬";
 }else{
 $("btn").style.display="none";
-$("msg").textContent="Өнөөдрийн сүүлийн бэлэг 🎬";
-$("clip").innerHTML='<iframe src="https://www.youtube.com/watch?v=xhwt1yCjAWk&list=RDxhwt1yCjAWk&start_radio=1'+VIDEO_ID+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+$("msg").textContent="Сүүлийн бэлэг чинь энэ! 🎬";
+$("clip").innerHTML='<iframe src="https://www.youtube.com/embed/'+VIDEO_ID+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
 }
 });
 </script>
